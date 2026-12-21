@@ -25,7 +25,7 @@ Work moves through `/grill-with-docs`, `/to-spec`, `/to-tickets`, `/implement-sp
 - VitePress builds every Markdown file under `docs/` into a page, and a dead link fails the build: `docs/.vitepress/config.mjs` sets no `ignoreDeadLinks`. No workflow file, note, or handoff goes under `docs/`.
 - Components live in `docs/.vitepress/theme/components/`. Read `docs/develop/2-vitepress.md` before changing anything under `docs/.vitepress/`.
 - Images go in `docs/public/images/<category>/<page>/<file>`.
-- English versions of pages live in `docs/en/`. The build generates the simplified Chinese pages into `docs/zh-hans/`, which git ignores; never edit them.
+- English and Japanese versions of pages live in `docs/en/` and `docs/ja/`. The build generates the simplified Chinese pages into `docs/zh-hans/`, which git ignores; never edit them.
 - Install with `npm ci`, never `npm install`, which rewrites `package-lock.json`. Use Node 20, as `.github/workflows/deploy.yml` does.
 - Wiki content is written in Traditional Chinese, with game names as the game writes them. Agent files are written in English.
 
