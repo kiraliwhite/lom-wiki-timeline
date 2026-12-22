@@ -27,7 +27,7 @@ Work moves through `/grill-with-docs`, `/to-spec`, `/to-tickets`, `/implement-sp
 - Images go in `docs/public/images/<category>/<page>/<file>`.
 - English and Japanese versions of pages live in `docs/en/` and `docs/ja/`. The build generates the simplified Chinese pages into `docs/zh-hans/`, which git ignores; never edit them.
 - Install with `npm ci`, never `npm install`, which rewrites `package-lock.json`. Use Node 20, as `.github/workflows/deploy.yml` does.
-- Wiki content is written in Traditional Chinese, with game names as the game writes them. Agent files are written in English.
+- Wiki content is written in Traditional Chinese, with game names as the game writes them. Comments in code that goes to the wiki are in Traditional Chinese too, as in its existing components. Agent files are written in English.
 
 ## Domain rules agents get wrong
 

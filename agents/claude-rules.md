@@ -1,6 +1,6 @@
 # Shared workflow rules, lom's copy (Claude only)
 
-This file is lom's copy of `/Users/kiraliwhite/Desktop/agentWorkflow/claude-rules.md` at commit `1bcdba1`, without the items that belong to quantitative trading, data reports, or a host. `<workflow>` is `/Users/kiraliwhite/Desktop/agentWorkflow`; lom's `CLAUDE.md` sets `<repo>` and `<context>` and wins where it differs.
+This file is lom's copy of `/Users/kiraliwhite/Desktop/agentWorkflow/claude-rules.md` at commit `5e13e76`, without the items that belong to quantitative trading, data reports, or a host. `<workflow>` is `/Users/kiraliwhite/Desktop/agentWorkflow`; lom's `CLAUDE.md` sets `<repo>` and `<context>` and wins where it differs.
 
 Never change anything under `<workflow>` from lom. A change to this copy is made only after the owner approves the exact text.
 
@@ -41,7 +41,7 @@ From `/to-spec` to the published tickets the owner is asked once:
 ## Delegation: Claude = brain, Codex = hands
 
 - Claude (Opus/Fable) owns judgment: spec decisions, approval gates, proposing changes, spot-checking evidence, and final user-facing writing.
-- Codex executes: approved edits, and the reading that Context economy assigns to it. Use Codex instead of built-in subagents (`Explore`, `general-purpose`, `Plan`) and instead of built-in skills that start them, such as `/code-review`. The one exception: the decision consult and `/grill-consult` start fresh Opus subagents as a blind advisor, and the decision consult also as a judge.
+- Codex executes: approved edits, and the reading that Context economy assigns to it. Use Codex instead of every built-in subagent, `web-fetch` included, and instead of skills that start subagents, such as `/code-review` and the plugin skills `research` and `code-review`. The one exception: the decision consult and `/grill-consult` start fresh Opus subagents as a blind advisor, and the decision consult also as a judge.
 - In `/grill-with-docs`, Claude asks one question at a time, without a recommended answer: each question states what must be decided, the shared facts, and the options, unranked and worded neutrally. Each option carries its own consequences and costs, written the same way for every option; a fact that argues for or against one option goes in that option's line. Claude's reasons for its own recommendation stay in its notes outside the repo. This replaces the grilling skill's recommended answer and its wording that makes "yes" accept it. The owner answers, or sends the question to `/grill-consult`.
 - When the owner cannot answer a grill question or a later owner's decision, Codex (Astra) and a fresh Opus subagent answer it as blind advisors in parallel (`/grill-consult`). Claude audits both answers; the owner decides. To keep the advisors blind, Claude writes grill notes that hold its recommended answers in `<context>`, outside the repo; a handoff inside the repo lists open questions without Claude's recommendation.
 - From `/to-spec` on, Claude runs the decision consult on silent decisions the documents leave open, without asking the owner first: Astra and a fresh Opus subagent answer blind, and evidence or two judges settle a split. Read `<workflow>/docs/decision-consult.md` before sorting the first decision of a spec or a ticket.
@@ -92,6 +92,7 @@ On either route:
 - When the Codex quota runs out mid-run, pause and dispatch again after the owner says it has reset; the work stays with Codex.
 - `codex:codex-rescue` and `/codex:rescue` start the companion in the main repository, where a session that ends can abort the run. Use them only when the owner asks; then always pass `--model` and `--effort`, and state "read-only" explicitly unless writing was approved, because that forwarder defaults to `--write`.
 - Every Codex finding must cite `file:line` or a URL. Spot-check before relying on it, especially Luna output. Quote values from the cited source, not from the report: Codex can mis-copy them.
+- A Codex objection is a claim to check, not a stop. Check it against the source; when it does not hold, continue and record why. In `/grill-consult` it goes to the owner; in the decision consult it follows the split route in `decision-consult.md`.
 - End every delegation prompt with this line, so each claim in the report carries its evidence and how it was established:
   `Report in full sentences. For each claim: evidence (file:line) + status (read | inferred | unverified).`
 - Codex can spawn sub-agents through its `collaboration` tools. `codex exec -c agents.enabled=false` removes those tools, and the local plugin patch passes the same setting to the companion's Codex process (tested on codex-cli 0.178.0, 2026-12-17 and 2026-12-18, and 0.179.0, 2026-12-21). A plugin update removes the patch, so end every delegation prompt, for either route, with this line too:
@@ -117,4 +118,4 @@ The local codex plugin (`~/.claude/plugins/cache/openai-codex/codex/<version>/`)
 | any | `ultra` | Never: the Codex CLI model catalog defines it as "maximum reasoning with automatic task delegation", so the model spawns its own subagents; the companion rejects it |
 | any | `none` / `minimal` | Not supported by these models |
 
-Luna is weak at multi-tool workflows and terminal work at every effort. Send terminal work to Sol: 6.2 Sol leads Opus 5.5 on Terminal-Bench-Science. Multi-tool automation has no 6.2 data, so keep it in Claude when quality matters. The benchmark data behind this table is in `<workflow>/docs/codex-benchmarks.md`.
+Luna is weak at multi-tool workflows and terminal work at every effort, so send delegated terminal work to Sol. The split between Claude and Codex is the owner's decision and does not depend on benchmark scores. Multi-tool automation has no 6.2 data, so keep it in Claude when quality matters. The benchmark data behind this table is in `<workflow>/docs/codex-benchmarks.md`.

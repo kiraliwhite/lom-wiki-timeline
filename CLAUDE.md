@@ -31,6 +31,7 @@ These add to the owner's list in "Who decides":
 - The page's scope and design, where the spec does not settle them.
 - Everything sent to `Mr-Smilin/LoM-wiki`: the pull request, its branch, its text, and every file it adds or changes, tests and a test runner included.
 - Any contact with the wiki's maintainer or its community.
+- Every merge into `main` and every push of `main` to `origin`.
 
 ## Tickets
 
@@ -42,6 +43,6 @@ The page reaches the wiki as one pull request, after the owner has accepted the 
 
 1. Merge `upstream/main` into `main`, run the gates of `agents/claude-implementing-tickets.md`, and push `main` to `origin`.
 2. Fork `Mr-Smilin/LoM-wiki`: `gh repo fork Mr-Smilin/LoM-wiki --clone=false`.
-3. Cut a branch from `upstream/main` and bring over only the page's files. `git diff --stat upstream/main` must list none of the files that never go to the wiki (`AGENTS.md`, "Two repositories"), nothing under `.github/`, and no change to `package.json` or `package-lock.json` that the owner has not approved.
+3. Cut a branch from `upstream/main` and bring over only the page's files with `git checkout main <file>...`, without `--`, because the git hook blocks `git checkout -- <file>`. `git diff --stat upstream/main` must list none of the files that never go to the wiki (`AGENTS.md`, "Two repositories"), nothing under `.github/`, and no change to `package.json` or `package-lock.json` that the owner has not approved.
 4. Run the gates on that branch.
 5. Write the pull request's text in Traditional Chinese. The owner approves the exact text before Claude pushes the branch to the fork and runs `gh pr create -R Mr-Smilin/LoM-wiki`, the only `gh pr` command that names the wiki.

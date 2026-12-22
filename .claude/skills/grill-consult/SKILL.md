@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 Run when the owner names open questions they cannot answer, in a grill or among the later owner's decisions, for example `/grill-consult Q2 Q4` or `/grill-consult 5`. Two advisors answer blind and in parallel, Astra and a fresh Opus subagent; Claude audits both; the owner decides every question, whether the advisors agree or split. Each proposal the owner accepts becomes the owner's answer to that question.
 
-Claude holds no position of its own: it framed the question and grades the answers, and in Onchain's #38 (A19, A29) its recommendation matched Astra's while the owner chose Opus's proposal.
+Claude holds no position of its own: it framed the question and grades the answers.
 
 ## 1. Group
 
@@ -74,7 +74,7 @@ Start both advisors on every brief, all briefs in parallel:
 
   `claude-rules.md`, "How to call Codex", says why this is not a plugin run, when the run is finished, and how to repeat it.
 
-- **Opus**: one `Agent` call, `subagent_type: general-purpose`, `model: opus`, `effort: xhigh`, `run_in_background: true`. Prompt: the brief's path, then "Read the brief and only the files it names. Change no file. Your final message is the answer." The background agent returns that message as the `message` input of its last `SubagentHandback` call in the task output JSONL; extract it with a script, never by reading the file, and save it to `<context>/runs/consult-<same name>-opus.md`. When the script finds no such message, make the call once more; if the second run also has none, tell the owner.
+- **Opus**: one `Agent` call, `subagent_type: general-purpose`, `model: opus`, `effort: xhigh`; it runs in the background by default. Prompt: the brief's path, then "Read the brief and only the files it names. Change no file. Your final message is the answer." The background agent returns that message as the `message` input of its last `SubagentHandback` call in the task output JSONL; extract it with a script, never by reading the file, and save it to `<context>/runs/consult-<same name>-opus.md`. When the script finds no such message, make the call once more; if the second run also has none, tell the owner.
 
 Done when every brief has both answers saved: Astra's from a finished run, Opus's in its `-opus.md` file.
 
@@ -91,7 +91,7 @@ Grade each answer, Astra's and Opus's, on every rubric item, pass or fail, with 
 - **R7 Plain**: the owner can judge it without a quant background.
 - **R8 Test**: names a check, with inputs and expected result, that would fail if the proposal were wrong.
 
-Then compare the two answers rule by rule: the option each picks, and each sub-rule, printed format, and Test item. Two answers that pick the same option can still differ on a sub-rule (in Onchain's #36 such a split inside J6 went unnoticed until the review). Put every point of either answer in one class:
+Then compare the two answers rule by rule: the option each picks, and each sub-rule, printed format, and Test item. Two answers that pick the same option can still differ on a sub-rule. Put every point of either answer in one class:
 
 - **Agreed**: both answers hold it.
 - **Split**: the two answers state contradicting rules on it. When a check tells them apart (a reading of code or documents, a query, a measurement), run it before step 6; the point becomes **Settled** by the result, and only a part the result leaves open stays split.
@@ -108,13 +108,13 @@ Done when every answer passes or has had its one redo.
 
 ## 6. Present
 
-Keep one question open at a time: present a result once no other question awaits the owner's answer, and ask the next question once the owner has answered the result. In EV's Spec A grill on 2026-12-14, a result, a corrected re-ask, and two new questions waited at once.
+Keep one question open at a time: present a result once no other question awaits the owner's answer, and ask the next question once the owner has answered the result.
 
 Per question, in this order:
 
 - Agreed: the option and the rules both answers hold, in one line, with Kind.
 - Settled: each split a check decided, with the check and its result.
-- Split: each point still split, each position quoted from its advisor's saved answer (`-astra.md`, `-opus.md`) and labeled Astra or Opus. A quote keeps each rule under its own advisor's name: in EV's Spec A grill on 2026-12-14 a paraphrase put Opus's mitigation under Astra's label, and the owner chose by that label.
+- Split: each point still split, each position quoted from its advisor's saved answer (`-astra.md`, `-opus.md`) and labeled Astra or Opus. A quote keeps each rule under its own advisor's name: the owner chooses by that label.
 - Additions: each in one line, labeled with the advisor that raised it.
 - Moved: each point, with the question it now belongs to.
 - Rubric: all pass, or each advisor's items still failing after the redo.
