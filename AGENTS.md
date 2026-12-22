@@ -6,7 +6,7 @@ lom is the owner's working copy of LoM-wiki, the VitePress wiki of the game æ´»ä
 
 - `upstream` is the wiki, `Mr-Smilin/LoM-wiki`. Agents never write to it: no push, branch, issue, comment, or pull request. The one pull request for the finished page is the owner's, and `CLAUDE.md` governs it.
 - `origin` is `kiraliwhite/lom-wiki-timeline`, a public repository. Its `main` holds the wiki plus lom's workflow files, and its Issues hold the specs and tickets.
-- These files exist only in lom and never go to the wiki: `AGENTS.md`, `CLAUDE.md`, `GLOSSARY.md`, `adr/`, `agents/`, `.claude/`.
+- These files exist only in lom and never go to the wiki: `AGENTS.md`, `CLAUDE.md`, `GLOSSARY.md`, `adr/`, `agents/`, `.claude/`, `.mcp.json`, `mermaid-mcp-server/`. The last two are a local Mermaid drawing tool and stay out of git altogether (`.git/info/exclude`).
 
 ## Where the truth lives
 
