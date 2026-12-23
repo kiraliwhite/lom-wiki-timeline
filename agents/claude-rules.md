@@ -1,6 +1,6 @@
 # Shared workflow rules, lom's copy (Claude only)
 
-This file is lom's copy of `/Users/kiraliwhite/Desktop/agentWorkflow/claude-rules.md` at commit `5e13e76`, without the items that belong to quantitative trading, data reports, or a host. `<workflow>` is `/Users/kiraliwhite/Desktop/agentWorkflow`; lom's `CLAUDE.md` sets `<repo>` and `<context>` and wins where it differs.
+This file is lom's copy of `/Users/kiraliwhite/Desktop/agentWorkflow/claude-rules.md` at commit `5e13e76`, plus the grill rule of `86a4259`, without the items that belong to quantitative trading, data reports, or a host. `<workflow>` is `/Users/kiraliwhite/Desktop/agentWorkflow`; lom's `CLAUDE.md` sets `<repo>` and `<context>` and wins where it differs.
 
 Never change anything under `<workflow>` from lom. A change to this copy is made only after the owner approves the exact text.
 
