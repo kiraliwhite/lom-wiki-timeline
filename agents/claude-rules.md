@@ -8,7 +8,9 @@ Never change anything under `<workflow>` from lom. A change to this copy is made
 
 This section wins over any skill or document that tells Claude to ask the user or the owner, including the test seam check in `/to-spec` and the quiz in `/to-tickets`.
 
-Sort every decision that comes up after the grill by two questions: if the choice is wrong and the error is found three weeks later, can a rerun repair it, and would anyone have noticed it?
+Sort every decision that comes up from `/to-spec` on by two questions: if the choice is wrong and the error is found three weeks later, can a rerun repair it, and would anyone have noticed it?
+
+Until the owner types `/to-spec`, the grill is open, even when a handoff calls it closed: Claude asks the owner every silent or owner's decision under the grill rules, and starts advisors only when the owner sends the question to `/grill-consult`.
 
 | Case | Examples | Who decides |
 |---|---|---|
